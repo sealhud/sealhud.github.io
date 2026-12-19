@@ -43,8 +43,23 @@ If you want to contribute, report issues, or follow development progress, please
 👉 [Download CrewChief](https://thecrewchief.org/forumdisplay.php?28-Download-and-Links)<br>
 👉 [Download dash.zip (latest)](https://sealhud.github.io/dash.zip)
 
-**VERY IMPORTANT:**<br>
-RaceRoom's shared memory requires local TCP port 8070 to share data. Certain third-party services (such as Razer Haptic) use this port, causing a conflict that prevents SealHUD from working. Check if TCP port 8070 is currently in use on your computer (using Windows Resource Monitor / resmon.exe). If it is, you can either disable the service using Windows Services (services.msc) or change the communication port used with RaceRoom, as described in this post: [SealHUD Forum Thread - change WebSocket Port on CrewChief](https://forum.kw-studios.com/index.php?threads/sealhud-webhud.20675/page-21#post-261276)
+### Troubleshooting: Port 8070 Conflict
+
+RaceRoom's shared memory telemetry uses local **TCP port 8070** by default. 
+Certain third-party background services (such as **Razer Haptic**) also occupy this port, causing a conflict that prevents SealHUD from connecting.
+
+To resolve this, check if TCP port 8070 is currently in use on your PC (via Windows Resource Monitor / `resmon.exe` under **Network > Listening Ports**). 
+If there is a conflict, choose one of the following options:
+
+1. **Disable the conflicting service:** Open Windows Services (`services.msc`), locate the conflicting service (e.g., Razer Haptic Service), stop it, and set its startup type to **Disabled**.
+2. **Change the WebSocket port (CrewChief users):**
+   * Open **CrewChief**, select **RaceRoom**, and go to **Properties**.
+   * Search for **Crew Chief data Websocket port** and change it from `8070` to an available port (e.g., `8072`), then save and restart CrewChief.
+   * Update your RaceRoom Steam Launch Options to match the new port:
+     ```text
+     -webHudUrl=https://sealhud.github.io/?ws=localhost:8072
+     ```
+     *(Replace `8072` with the exact port number you configured in CrewChief. You can also check the original reference in the [SealHUD Forum Thread](https://forum.kw-studios.com/index.php?threads/sealhud-webhud.20675/page-21#post-261276)).*
 
 ---
 
